@@ -1,0 +1,16 @@
+# GPT-2 Small (124M parameters) Configuration
+# Based on OpenAI's GPT-2 124M model
+
+model:
+  vocab_size: 50257        # GPT-2 vocabulary size
+  context_length: 1024     # Maximum sequence length
+  emb_dim: 768            # Embedding dimension
+  n_heads: 12             # Number of attention heads
+  n_layers: 12            # Number of transformer blocks
+  drop_rate: 0.1          # Dropout rate
+  qkv_bias: false         # Use bias in QKV projections
+
+# Model size information
+# - Total parameters: ~124M
+# - Embedding parameters: ~38M (vocab_size * emb_dim)
+# - Transformer parameters: ~86M

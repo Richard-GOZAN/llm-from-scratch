@@ -1,0 +1,28 @@
+# Training Configuration
+
+training:
+  batch_size: 4           # Batch size (small for CPU/limited GPU)
+  num_epochs: 10          # Number of training epochs
+  learning_rate: 0.0004   # Learning rate
+  weight_decay: 0.1       # Weight decay for AdamW
+  
+  # Evaluation settings
+  eval_freq: 50           # Evaluate every N steps
+  eval_iter: 5            # Number of batches for evaluation
+  
+  # Data settings
+  max_length: 256         # Maximum sequence length for training
+  stride: 128             # Stride for sliding window
+  
+  # Device settings
+  device: "auto"          # "auto", "cpu", "cuda", or "mps"
+  
+generation:
+  max_new_tokens: 50      # Maximum tokens to generate
+  temperature: 1.0        # Sampling temperature (0.0 = greedy, >1.0 = more random)
+  top_k: null             # Top-k sampling (null = disabled)
+  
+checkpoint:
+  save_dir: "checkpoints" # Directory to save checkpoints
+  save_freq: 500          # Save checkpoint every N steps
+  keep_last_n: 3          # Keep only last N checkpoints
