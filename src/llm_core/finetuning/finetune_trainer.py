@@ -77,7 +77,7 @@ def train_classifier_simple(model, train_loader, val_loader, optimizer, device,
     return train_losses, val_losses, train_accs, val_accs, examples_seen
 
 
-def plot_values(epochs_seen, examples_seen, train_values, val_values, label="loss"):
+def plot_values(epochs_seen, examples_seen, train_values, val_values, label="loss", output_dir="outputs"):
     """
     Plot training and validation metrics.
     
@@ -89,7 +89,13 @@ def plot_values(epochs_seen, examples_seen, train_values, val_values, label="los
         train_values (list): Training metric values
         val_values (list): Validation metric values
         label (str): Metric name ('loss' or 'accuracy')
+        output_dir (str): Directory to save plot (default: "outputs")
     """
+
+    from pathlib import Path
+    
+    # Create output directory
+    Path(output_dir).mkdir(parents=True, exist_ok=True)
     fig, ax1 = plt.subplots(figsize=(5, 3))
     
     # Plot training and validation values
@@ -105,5 +111,10 @@ def plot_values(epochs_seen, examples_seen, train_values, val_values, label="los
     ax2.set_xlabel("Examples seen")
     
     fig.tight_layout()
-    plt.savefig(f"{label}-plot.pdf")
+
+    # Save with explicit name
+    output_path = Path(output_dir) / f"finetuning-{label}-plot.pdf"
+    plt.savefig(output_path)
+    print(f"Plot saved to {output_path}")
+    
     plt.show()

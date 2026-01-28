@@ -9,7 +9,7 @@ import matplotlib.pyplot as plt
 from matplotlib.ticker import MaxNLocator
 
 
-def plot_losses(epochs_seen, tokens_seen, train_losses, val_losses):
+def plot_losses(epochs_seen, tokens_seen, train_losses, val_losses, output_dir="outputs", filename="pretraining-loss-plot.pdf"):
     """
     Plot training and validation losses.
     
@@ -20,10 +20,15 @@ def plot_losses(epochs_seen, tokens_seen, train_losses, val_losses):
         tokens_seen (list): Number of tokens seen at evaluation points
         train_losses (list): Training losses
         val_losses (list): Validation losses
-    
-    Example:
-        >>> plot_losses(epochs, tokens, train_losses, val_losses)
+        output_dir (str): Directory to save the plot file
+        filename (str): Name of the saved plot file
     """
+
+    from pathlib import Path
+
+    # Create output directory
+    Path(output_dir).mkdir(parents=True, exist_ok=True)
+
     fig, ax1 = plt.subplots(figsize=(5, 3))
 
     ax1.plot(epochs_seen, train_losses, label="Training loss")
@@ -38,5 +43,10 @@ def plot_losses(epochs_seen, tokens_seen, train_losses, val_losses):
     ax2.set_xlabel("Tokens seen")
 
     fig.tight_layout()
-    plt.savefig("loss-plot.pdf")
+
+    # Save to outputs directory
+    output_path = Path(output_dir) / filename
+    plt.savefig(output_path)
+    print(f"Plot saved to {output_path}")
+    
     plt.show()
