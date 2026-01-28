@@ -211,3 +211,20 @@ __marimo__/
 # Model checkpoints
 *.pth
 *.pt
+
+# Pretrained models
+models/
+!models/.gitkeep
+
+# Data spam 
+data/spam/*.zip
+data/spam/*.tsv
+data/spam/*.csv
+data/spam/extracted/
+
+# Outputs (plots generated at runtime)
+outputs/*.pdf
+outputs/*.png
+
+.chainlit/
+.files/
